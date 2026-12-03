@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HavenKey Realty | Find Your Next Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0f766e;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #eef2f6;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --radius: 8px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.1);
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      color: var(--text-main);
+      background-color: var(--bg-body);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      top: -45px;
+      left: 1rem;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      z-index: 100;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 4.5rem;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .brand-mark {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Banner with Keyframe Animation */
+    @keyframes heroFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-banner {
+      background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      min-height: 62vh;
+      display: flex;
+    }
+
+    .hero-overlay {
+      width: 100%;
+      background: linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.55));
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      color: #fff;
+      text-align: center;
+      padding: 4rem 1rem;
+      animation: heroFadeUp 0.8s ease-out forwards;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 1.75rem;
+      color: #e2e8f0;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      padding: 0.8rem 1.75rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Top Filter Bar */
+    .filter-section {
+      margin-top: -2.25rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .filter-bar {
+      background: var(--bg-card);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .filter-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .filter-group input,
+    .filter-group select {
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    .btn-search {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .btn-search:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Listings Section */
+    .listings-section {
+      padding: 4rem 0;
+    }
+
+    .content-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .filter-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .filter-sidebar h2 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sidebar-block {
+      margin-bottom: 1.25rem;
+    }
+
+    .sidebar-block h3 {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+    }
+
+    .section-heading {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-heading.center {
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-size: 1.85rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .property-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+
+    .property-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .property-card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+      border-radius: 4px;
+    }
+
+    .badge.sale {
+      background: var(--primary);
+    }
+
+    .badge.rent {
+      background: var(--accent);
+    }
+
+    .card-body {
+      padding: 1.15rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .prop-tag {
+      font-size: 0.78rem;
+      background: var(--bg-muted);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-body h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .address {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .specs-list {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--bg-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* Interior Gallery */
+    .gallery-section {
+      background: var(--bg-card);
+      padding: 4rem 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 220px;
+    }
+
+    .gallery-item.featured-shot {
+      grid-column: span 2;
+      grid-row: span 2;
+      height: 456px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-item figcaption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.65rem 0.9rem;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.82));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Agents Section */
+    .agents-section {
+      padding: 4rem 0;
+    }
+
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .agent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s ease;
+    }
+
+    .agent-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .agent-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .agent-info {
+      padding: 1.25rem;
+    }
+
+    .agent-info h3 {
+      font-size: 1.15rem;
+    }
+
+    .agent-role {
+      font-size: 0.88rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .agent-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .agent-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--bg-muted);
+      font-size: 0.85rem;
+    }
+
+    .agent-meta span {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .agent-link {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .agent-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Why Choose Us & Stats */
+    .why-section {
+      background: var(--bg-muted);
+      padding: 4rem 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .feature-box {
+      background: var(--bg-card);
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-dark);
+    }
+
+    .feature-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .stats-bar {
+      background: var(--primary-dark);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.85rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-item span {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* Contact / Inquiry Form */
+    .contact-section {
+      padding: 4rem 0;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-text h2 {
+      font-size: 1.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-details li {
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .inquiry-form {
+      background: var(--bg-card);
+      padding: 2rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .form-row label {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .full-width {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding-top: 3rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .footer-brand .brand-name {
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      margin-top: 0.35rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1e293b;
+      color: #fff;
+      transition: background 0.25s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 1.25rem 0;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    /* Media Queries */
+    @media (max-width: 1024px) {
+      .filter-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .btn-search {
+        grid-column: span 2;
+      }
+      .content-layout {
+        grid-template-columns: 1fr;
+      }
+      .filter-sidebar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+      .filter-sidebar h2 {
+        grid-column: span 3;
+      }
+      .property-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-item.featured-shot {
+        grid-column: span 2;
+        grid-row: span 1;
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-wrapper {
+        flex-direction: column;
+        padding: 1rem 0;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+      }
+      .property-grid,
+      .agents-grid,
+      .features-grid,
+      .contact-wrapper,
+      .filter-sidebar {
+        grid-template-columns: 1fr;
+      }
+      .filter-sidebar h2 {
+        grid-column: span 1;
+      }
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .btn-search {
+        grid-column: span 1;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-item.featured-shot {
+        grid-column: span 1;
+        height: 220px;
+      }
+      .stats-bar {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#" class="brand">
+        <span class="brand-mark">HK</span>
+        <span class="brand-name">HavenKey</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#properties">Properties</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#agents">Agents</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-banner">
+      <div class="hero-overlay">
+        <div class="container hero-content">
+          <h1>Find Your Home</h1>
+          <p>Discover verified residential villas, apartments, and commercial spaces for sale and rent.</p>
+          <a href="#properties" class="btn-primary">Browse Listings</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-section" aria-label="Property Search Filters">
+      <div class="container">
+        <form class="filter-bar" action="#properties" method="get">
+          <div class="filter-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" placeholder="City, neighborhood, or ZIP">
+          </div>
+
+          <div class="filter-group">
+            <label for="price-range">Price Range</label>
+            <select id="price-range" name="price">
+              <option value="any">Any Price</option>
+              <option value="under-300k">Under $300,000</option>
+              <option value="300k-600k">$300,000 - $600,000</option>
+              <option value="600k-plus">$600,000+</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="bedrooms">Bedrooms</label>
+            <select id="bedrooms" name="bedrooms">
+              <option value="any">Any Beds</option>
+              <option value="1">1+ Bedroom</option>
+              <option value="2">2+ Bedrooms</option>
+              <option value="3">3+ Bedrooms</option>
+              <option value="4">4+ Bedrooms</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="prop-type">Property Type</label>
+            <select id="prop-type" name="type">
+              <option value="all">All Types</option>
+              <option value="house">Independent House</option>
+              <option value="apartment">Apartment / Condo</option>
+              <option value="villa">Luxury Villa</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-search">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="properties" class="listings-section">
+      <div class="container content-layout">
+        <aside class="filter-sidebar" aria-label="Refine Search">
+          <h2>Refine Filters</h2>
+
+          <div class="sidebar-block">
+            <h3>Listing Status</h3>
+            <label class="check-item"><input type="checkbox" checked> For Sale</label>
+            <label class="check-item"><input type="checkbox"> For Rent</label>
+            <label class="check-item"><input type="checkbox"> New Construction</label>
+          </div>
+
+          <div class="sidebar-block">
+            <h3>Amenities</h3>
+            <label class="check-item"><input type="checkbox"> Covered Parking</label>
+            <label class="check-item"><input type="checkbox"> Swimming Pool</label>
+            <label class="check-item"><input type="checkbox"> Private Garden</label>
+            <label class="check-item"><input type="checkbox"> 24/7 Security</label>
+          </div>
+
+          <div class="sidebar-block">
+            <h3>Floor Area</h3>
+            <label class="check-item"><input type="radio" name="area" checked> Any Size</label>
+            <label class="check-item"><input type="radio" name="area"> 1,000 - 2,000 sq ft</label>
+            <label class="check-item"><input type="radio" name="area"> 2,000+ sq ft</label>
+          </div>
+        </aside>
+
+        <div class="listings-main">
+          <div class="section-heading">
+            <h2>Latest Properties</h2>
+            <p>Showing 6 featured listings available this week</p>
+          </div>
+
+          <div class="property-grid">
+            <article class="property-card">
+              <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Front exterior of Oakridge Modern Villa with lawn">
+                <span class="badge sale">For Sale</span>
+              </div>
+              <div class="card-body">
+                <div class="price-row">
+                  <span class="price">$540,000</span>
+                  <span class="prop-tag">Villa</span>
+                </div>
+                <h3>Oakridge Modern Villa</h3>
+                <p class="address">412 Maplewood Ave, Austin, TX</p>
+                <ul class="specs-list">
+                  <li>4 Beds</li>
+                  <li>3 Baths</li>
+                  <li>2,650 sq ft</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="property-card">
+              <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Contemporary white two-story residence with palm trees">
+                <span class="badge sale">For Sale</span>
+              </div>
+              <div class="card-body">
+                <div class="price-row">
+                  <span class="price">$725,000</span>
+                  <span class="prop-tag">House</span>
+                </div>
+                <h3>Sunset Terrace Residence</h3>
+                <p class="address">89 Harbor View Dr, San Diego, CA</p>
+                <ul class="specs-list">
+                  <li>5 Beds</li>
+                  <li>4 Baths</li>
+                  <li>3,200 sq ft</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="property-card">
+              <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="Modern mid-rise apartment building with glass balconies">
+                <span class="badge rent">For Rent</span>
+              </div>
+              <div class="card-body">
+                <div class="price-row">
+                  <span class="price">$2,450/mo</span>
+                  <span class="prop-tag">Apartment</span>
+                </div>
+                <h3>The Loft at Riverfront</h3>
+                <p class="address">210 Water St, Apt 4B, Chicago, IL</p>
+                <ul class="specs-list">
+                  <li>2 Beds</li>
+                  <li>2 Baths</li>
+                  <li>1,180 sq ft</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="property-card">
+              <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=800&q=80" alt="Suburban brick family home with sloped roof and driveway">
+                <span class="badge sale">For Sale</span>
+              </div>
+              <div class="card-body">
+                <div class="price-row">
+                  <span class="price">$389,000</span>
+                  <span class="prop-tag">House</span>
+                </div>
+                <h3>Cedar Creek Family Home</h3>
+                <p class="address">1508 Pinehurst Ln, Charlotte, NC</p>
+                <ul class="specs-list">
+                  <li>3 Beds</li>
+                  <li>2.5 Baths</li>
+                  <li>1,940 sq ft</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="property-card">
+              <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Luxury stone house illuminated at dusk">
+                <span class="badge sale">For Sale</span>
+              </div>
+              <div class="card-body">
+                <div class="price-row">
+                  <span class="price">$890,000</span>
+                  <span class="prop-tag">Villa</span>
+                </div>
+                <h3>Highland Crest Estate</h3>
+                <p class="address">74 Summit Ridge, Denver, CO</p>
+                <ul class="specs-list">
+                  <li>5 Beds</li>
+                  <li>4.5 Baths</li>
+                  <li>3,850 sq ft</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="property-card">
+              <div class="card-img-wrap">
+                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" alt="Bright open-concept apartment living room with hardwood floors">
+                <span class="badge rent">For Rent</span>
+              </div>
+              <div class="card-body">
+                <div class="price-row">
+                  <span class="price">$1,950/mo</span>
+                  <span class="prop-tag">Apartment</span>
+                </div>
+                <h3>Midtown Park Studio Suite</h3>
+                <p class="address">550 Peachtree St, Atlanta, GA</p>
+                <ul class="specs-list">
+                  <li>1 Bed</li>
+                  <li>1 Bath</li>
+                  <li>860 sq ft</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-heading center">
+          <h2>Property Interior Gallery</h2>
+          <p>Take a closer look inside our signature properties</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item featured-shot">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80" alt="Spacious contemporary living area with natural daylight">
+            <figcaption>Open-Concept Living Room — Oakridge Villa</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=80" alt="Modern kitchen with marble island and pendant lighting">
+            <figcaption>Chef's Kitchen &amp; Island</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80" alt="Minimalist master bedroom with neutral bedding">
+            <figcaption>Master Suite Bedroom</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=80" alt="Spa-style bathroom with freestanding tub">
+            <figcaption>Primary En-Suite Bath</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=80" alt="Backyard patio deck overlooking landscaped garden">
+            <figcaption>Outdoor Patio &amp; Lounge</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="agents" class="agents-section">
+      <div class="container">
+        <div class="section-heading center">
+          <h2>Featured Agents</h2>
+          <p>Work directly with certified local real estate specialists</p>
+        </div>
+
+        <div class="agents-grid">
+          <article class="agent-card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80" alt="Portrait of John Carter">
+            <div class="agent-info">
+              <h3>John Carter</h3>
+              <p class="agent-role">Senior Luxury Advisor</p>
+              <p class="agent-bio">12+ years helping families buy and sell high-end residential homes across Austin and Dallas.</p>
+              <div class="agent-meta">
+                <span>140+ Properties Sold</span>
+                <a href="#contact" class="agent-link">Schedule Call</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="agent-card">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80" alt="Portrait of Emily Stone">
+            <div class="agent-info">
+              <h3>Emily Stone</h3>
+              <p class="agent-role">Residential Specialist</p>
+              <p class="agent-bio">Focused on first-time homebuyers, suburban family neighborhoods, and downtown apartments.</p>
+              <div class="agent-meta">
+                <span>95+ Properties Sold</span>
+                <a href="#contact" class="agent-link">Schedule Call</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="agent-card">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80" alt="Portrait of Michael Lee">
+            <div class="agent-info">
+              <h3>Michael Lee</h3>
+              <p class="agent-role">Investment Consultant</p>
+              <p class="agent-bio">Advises buyers on rental yield properties, multi-unit condos, and long-term portfolio growth.</p>
+              <div class="agent-meta">
+                <span>110+ Properties Sold</span>
+                <a href="#contact" class="agent-link">Schedule Call</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-us" class="why-section">
+      <div class="container">
+        <div class="section-heading center">
+          <h2>Why Choose HavenKey</h2>
+          <p>Transparent guidance from your first search to closing day</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <h3>Verified Listings</h3>
+            <p>Every property is inspected for clear ownership titles and accurate floor measurements before listing.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Trusted Local Experts</h3>
+            <p>Our licensed agents provide honest neighborhood price comparisons and negotiation support.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Zero Hidden Fees</h3>
+            <p>Upfront closing cost breakdowns and clear rental agreements with no surprise charges.</p>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <strong>1,200+</strong>
+            <span>Properties Sold</span>
+          </div>
+          <div class="stat-item">
+            <strong>350+</strong>
+            <span>Happy Families</span>
+          </div>
+          <div class="stat-item">
+            <strong>15 Yrs</strong>
+            <span>Market Experience</span>
+          </div>
+          <div class="stat-item">
+            <strong>30</strong>
+            <span>Certified Agents</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container contact-wrapper">
+        <div class="contact-text">
+          <h2>Book a Property Tour</h2>
+          <p>Interested in one of our listings or want help finding something specific? Send us a message and an agent will reply within 24 hours.</p>
+          <ul class="contact-details">
+            <li><strong>Office:</strong> 240 Congress Ave, Suite 300, Austin, TX</li>
+            <li><strong>Phone:</strong> (512) 555-0194</li>
+            <li><strong>Email:</strong> hello@havenkeyrealty.com</li>
+          </ul>
+        </div>
+
+        <form class="inquiry-form" action="#" method="post">
+          <div class="form-row">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" name="full_name" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-row">
+            <label for="interest">I am looking to</label>
+            <select id="interest" name="interest" required>
+              <option value="">Select an option</option>
+              <option value="buy">Buy a Property</option>
+              <option value="rent">Rent a Property</option>
+              <option value="sell">Sell My Property</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Mention preferred neighborhood, budget, or property title..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary full-width">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">HavenKey Realty</span>
+        <p>Helping people find the right place to call home since 2011.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#properties">Properties</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#agents">Agents</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="social-links" aria-label="Social Media">
+        <a href="#" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1"></circle>
+          </svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <a href="#" aria-label="X (Twitter)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4l16 16M20 4L4 20"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p> 2026 HavenKey Realty. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
